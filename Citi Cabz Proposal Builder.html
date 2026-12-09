@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Citi Cabz Proposal Builder</title>
+<meta name="claude:search" content="An interactive proposal and price builder for a cab company's website, SEO, Google Business Profile, social media, paid ads and corporate outreach. Pick services, set daily ad budgets and see one-time, monthly and ad-spend totals with estimated daily leads and cost per lead. Also covers timeline, inputs checklist, asset ownership and contract terms. Taxi-yellow and black, like a rate card or quote configurator.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, confident, transparent quote from a small agency to a cab operator
+   IDEA: a taxi rate card / fare meter — tick services, the meter shows the fare
+   PICTURE: the builder itself, with a big live total panel like a fare meter
+   COLOUR and TYPE: taxi yellow, black, white; one blue accent. Archivo + Inter
+   LAYOUT: yellow header, builder + sticky meter, then answers to each question */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#121210);--ink:light-dark(#151513,#f2f0e8);--card:light-dark(#fff,#1c1b18);--line:light-dark(#e7e1d0,#34322b);--mut:light-dark(#5c5850,#aaa596);--y:#ffc400;--acc:light-dark(#1d55e8,#7aa2ff);--soft:light-dark(#fff6d6,#2a2615)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800}h3{font-size:18px;font-weight:600}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.w{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}.small{font-size:13.5px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}html{scroll-padding-top:64px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13.5px;color:var(--mut);font-weight:600}td.r,th.r{text-align:right}
+button,select,input{font:inherit}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--y);color:#151513}
+.hero h1{font-size:clamp(32px,4.6vw,50px);font-weight:800;max-width:20ch}
+.hero p{max-width:62ch;margin:.2em 0 0;font-size:17px}
+.chk{height:14px;background:repeating-conic-gradient(#151513 0 25%,var(--y) 0 50%) 0 0/14px 14px}
+.presets{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+.pre{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid #151513;background:transparent;color:#151513;font-weight:600;cursor:pointer}
+.pre[aria-pressed=true]{background:#151513;color:var(--y)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:6px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14px;font-weight:500}.nav a:hover{background:var(--soft)}
+</style>
+<header class="hero band">
+ <div class="w">
+  <div class="small" style="font-weight:600">Vish Ventures · Proposal for Citi Cabz · Dec 2026</div>
+  <h1>Pick what you need. See the price instantly.</h1>
+  <p>Tick or untick any service below. The meter on the right updates your one-time cost, monthly fee, recommended ad budget and expected daily leads. Answers to all six of your questions follow underneath.</p>
+  <div class="presets" role="group" aria-label="Packages">
+   <span class="small" style="font-weight:600">Quick start:</span>
+   <button class="pre" data-p="starter">Starter</button>
+   <button class="pre" data-p="growth">Growth (recommended)</button>
+   <button class="pre" data-p="full">Full lead engine</button>
+  </div>
+ </div>
+</header>
+<div class="chk" aria-hidden="true"></div>
+<nav class="nav" aria-label="Sections"><a href="#builder">Price builder</a><a href="#scope">1 · Scope</a><a href="#timeline">2 · Timeline</a><a href="#commercials">3 · Commercials &amp; leads</a><a href="#inputs">4 · Inputs needed</a><a href="#ownership">5 · Ownership</a><a href="#agreement">6 · Agreement</a></nav>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.grp{margin-bottom:26px}.grp>h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.svc{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:10px;cursor:pointer}
+.svc:has(input:checked){border-color:var(--ink);box-shadow:inset 4px 0 0 var(--y)}
+.svc input{width:22px;height:22px;margin:2px 0 0;accent-color:#151513}
+.svc b{display:block;font-weight:600}.svc .d{font-size:14px;color:var(--mut)}
+.svc .p{text-align:right;font-weight:600}.svc .p small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;background:var(--soft);margin-left:6px;vertical-align:1px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ctl label{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:15px}
+.ctl label:has(input:checked){border-color:var(--ink);background:var(--soft)}
+.ctl input{accent-color:#151513}
+.sl{padding:14px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:10px}
+.sl .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sl input[type=range]{width:100%;height:44px;accent-color:#151513}
+.meter{position:sticky;top:64px;background:#151513;color:#f6f3e8;border-radius:18px;padding:22px;box-shadow:0 18px 40px -20px rgba(0,0,0,.5)}
+.meter .lbl{font-size:13.5px;color:#bdb8a8}
+.big{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(34px,4vw,46px);line-height:1;color:var(--y)}
+.mrow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #34322b}
+.mrow:last-of-type{border:0}
+.leads{background:#26251f;border-radius:12px;padding:14px;margin-top:14px}
+.btn{min-height:44px;width:100%;margin-top:14px;border:0;border-radius:10px;background:var(--y);color:#151513;font-weight:700;cursor:pointer}
+#copyOut{display:none;width:100%;height:160px;margin-top:10px;font:13px/1.4 ui-monospace,monospace;border-radius:8px}
+</style>
+<section class="band" id="builder">
+ <div class="w grid">
+  <div id="svcs"></div>
+  <aside class="meter" aria-live="polite">
+   <div class="lbl">One-time setup (agency)</div>
+   <div class="big num" id="mOnce">₹0</div>
+   <div style="margin-top:16px">
+    <div class="mrow"><span>Monthly agency fee</span><b class="num" id="mMonth"></b></div>
+    <div class="mrow"><span>Ad budget, paid to Google/Meta</span><b class="num" id="mAds"></b></div>
+    <div class="mrow"><span>Hosting + maintenance (agency)</span><b class="num" id="mYear"></b></div>
+    <div class="mrow"><span>Domain, paid to registrar</span><b class="num">≈ ₹1,000/yr</b></div>
+    <div class="mrow"><span>Month 1 agency total (incl. 1st year hosting)</span><b class="num" id="mM1"></b></div>
+    <div class="mrow"><span>First 3 months agency total</span><b class="num" id="mM3"></b></div>
+   </div>
+   <div class="leads">
+    <div class="lbl">Expected paid leads (calls, WhatsApp, forms)</div>
+    <div class="big num" style="font-size:32px" id="mLeads"></div>
+    <div class="small" style="color:#bdb8a8" id="mCpl"></div>
+   </div>
+   <button class="btn" id="copy">Copy quote summary</button>
+   <textarea id="copyOut" readonly aria-label="Quote summary"></textarea>
+   <p class="small" style="color:#bdb8a8;margin:12px 0 0">Ad budgets and the domain are paid by Citi Cabz directly from its own accounts. Lead figures are estimates, not guarantees. Taxes, if applicable, are extra.</p>
+  </aside>
+ </div>
+</section>
+
+<style>
+.alt{background:var(--card);border-block:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.box{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.box ul{margin:.3em 0 0;padding-left:1.1em}.box li{margin:.25em 0}
+</style>
+<section class="band alt" id="scope">
+ <div class="w">
+  <h2>1 · Scope of work and deliverables</h2>
+  <p class="mut" style="max-width:70ch">Everything below is included in the matching service in the builder. Content writing, copywriting and stock or promotional visuals are in scope, so Citi Cabz doesn't need to supply any text or images.</p>
+  <div class="cols" id="scopeCols"></div>
+ </div>
+</section>
+
+<style>
+.tl{list-style:none;margin:20px 0 0;padding:0;border-left:3px solid var(--ink);margin-left:8px}
+.tl li{position:relative;padding:0 0 22px 26px}
+.tl li::before{content:"";position:absolute;left:-10px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--y);border:3px solid var(--ink)}
+.tl .when{font-weight:700;font-family:Archivo,sans-serif;font-size:17px}
+.tl li.key::before{background:var(--acc)}
+</style>
+<section class="band" id="timeline">
+ <div class="w">
+  <h2>2 · Project timeline</h2>
+  <p class="mut" style="max-width:70ch">Day 0 is the day the agreement is signed, the advance is paid and the inputs in section 4 are received. The launch date moves with the delivery speed chosen in the builder: currently <b id="tlSpeed"></b>.</p>
+  <ol class="tl" id="tl"></ol>
+ </div>
+</section>
+
+<style>
+.bars .b{display:grid;grid-template-columns:9em minmax(0,1fr) 7.5em;gap:12px;align-items:center;margin:10px 0}
+.bars .t{height:22px;background:var(--soft);border-radius:6px;overflow:hidden}.bars .t i{display:block;height:100%;background:var(--y);border-right:3px solid var(--ink)}
+@media(max-width:600px){.bars .b{grid-template-columns:minmax(0,1fr) auto}.bars .t{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="band alt" id="commercials">
+ <div class="w">
+  <h2>3 · Commercials, ad budget and lead expectations</h2>
+  <div class="cols" style="align-items:start">
+   <div>
+    <h3>Your selection: agency fees vs third-party costs</h3>
+    <div class="scroll"><table class="stack" id="feeTbl"></table></div>
+   </div>
+   <div>
+    <h3>Recommended minimum ad spend</h3>
+    <table class="stack"><thead><tr><th>Channel</th><th class="r">Per day</th><th class="r">Per month</th><th class="r">Est. CPL</th></tr></thead><tbody>
+     <tr><td>Google Search + call ads</td><td class="r num">₹500</td><td class="r num">₹15,000</td><td class="r num">₹30–35</td></tr>
+     <tr><td>Meta (Facebook + Instagram) lead ads</td><td class="r num">₹300</td><td class="r num">₹9,000</td><td class="r num">₹40–60</td></tr>
+     <tr><td><b>Recommended minimum total</b></td><td class="r num"><b>₹800</b></td><td class="r num"><b>₹24,000</b></td><td></td></tr>
+    </tbody></table>
+    <h3 style="margin-top:22px">Leads per day at your chosen budget</h3>
+    <div class="bars" id="bars"></div>
+    <p class="small mut">CPL depends on the keyword. Google leads come from people already searching "taxi near me", "airport cab" or "outstation cab", so they convert best. Meta leads cost a little more and need faster follow-up. Weeks 1–3 are a learning phase, so CPL usually starts high and settles by month 2. Below about ₹15,000 a month, Google doesn't get enough data to optimise. SEO and Google Maps leads cost nothing per click and usually start building from month 3.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.ck{list-style:none;padding:0;margin:0}.ck li{margin:0}
+.ck label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer;min-height:44px}
+.ck input{width:20px;height:20px;margin-top:2px;accent-color:#151513;flex:none}
+.ck label:has(input:checked) span{text-decoration:line-through;color:var(--mut)}
+</style>
+<section class="band" id="inputs">
+ <div class="w">
+  <h2>4 · Inputs required from Citi Cabz</h2>
+  <p class="mut" style="max-width:70ch">No text or images are needed. We write all content and source the visuals. What we need is the business facts only you have. You can tick items off here as you collect them: <b id="ckCount"></b>.</p>
+  <div class="cols" id="ckCols"></div>
+ </div>
+</section>
+
+<section class="band alt" id="ownership">
+ <div class="w">
+  <h2>5 · Ownership, responsibilities and handover</h2>
+  <div class="box" style="background:var(--soft);border-color:var(--ink);max-width:860px">
+   <b>Confirmed:</b> the domain, every ad account, Google Business Profile, analytics property, social media page and all website content, code and creatives will be registered under and owned by Citi Cabz, using a Citi Cabz email address. The website is hosted and maintained by Vish Ventures as part of the ₹5,000/year plan; the site files and database remain Citi Cabz property and a full backup is handed over on request or if the engagement ends, ready to move to any host. Vish Ventures works on the other accounts only through manager/admin access that Citi Cabz grants and can remove at any time. Ad spend and the domain are billed to Citi Cabz's own payment method.
+  </div>
+  <div class="scroll" style="margin-top:20px"><table class="stack" id="ownTbl"></table></div>
+  <h3 style="margin-top:26px">Final handover pack (at launch, and again if the engagement ends)</h3>
+  <ul style="max-width:75ch">
+   <li>Owner-level logins for the domain registrar, website admin and lead dashboard, plus all passwords reset by Citi Cabz</li>
+   <li>If you move hosting elsewhere: full website files and database, plus migration help</li>
+   <li>Confirmation that Citi Cabz is primary owner on Google Business Profile, Google Ads, GA4, Search Console and Meta Business Manager</li>
+   <li>Full website backup (files + database) and the source files of all creatives and videos</li>
+   <li>A keyword list, sitemap, campaign structure and a one-page "how to run it" guide</li>
+  </ul>
+ </div>
+</section>
+
+<section class="band" id="agreement">
+ <div class="w">
+  <h2>6 · Formal agreement</h2>
+  <p style="max-width:70ch"><b>Yes, we'll sign a written contract</b> before any work starts, once you've finalised the services in the builder. It will cover:</p>
+  <div class="cols">
+   <div class="box"><h3>Scope and timelines</h3><ul><li>The exact services, page count and delivery speed you select</li><li>Milestone dates from section 2</li><li>Two revision rounds on the website design and content</li></ul></div>
+   <div class="box"><h3>Payment milestones</h3><ul><li>One-time setup: 50% advance at signing, 50% at launch</li><li>Monthly services: paid in advance each month, starting the launch month</li><li>Hosting and maintenance: ₹5,000 paid yearly, at launch</li><li>Minimum 3 months for SEO and ads, since results need that long. Month to month after that</li></ul></div>
+   <div class="box"><h3>Protection for both sides</h3><ul><li>Confidentiality of your rates, customers and business data</li><li>Asset ownership exactly as in section 5</li><li>30 days' written notice to stop monthly services, with full handover</li></ul></div>
+   <div class="box"><h3>Post-launch support</h3><ul><li>Hosting, updates, backups, security and small edits covered by the ₹5,000/year hosting and maintenance plan</li><li>Bug fixes for 30 days after launch even with no monthly plan</li><li>Monthly report: leads, calls, cost per lead, rankings</li></ul></div>
+  </div>
+  <p class="small mut" style="margin-top:24px">This quote is valid for 1 day from the date of issue. Prices are in Indian rupees. Lead and cost-per-lead figures are estimates based on typical results for local cab services, and can't be guaranteed because they depend on competition, seasonality and how fast enquiries are answered.</p>
+ </div>
+</section>
+
+<script>
+{
+const R=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const WEB={10:13000,20:20000,30:36000};
+const SPEED={7:{fee:0,launch:10,l:'standard 7-day build'},3:{fee:1000,launch:6,l:'express 3-day build'},1:{fee:2000,launch:4,l:'priority 1-day build'}};
+const CPL={g:[30,35],m:[40,60]};
+const S={web:20,speed:7,g:500,m:300,on:{}};
+const SV=[
+ {g:'Website (one-time)',id:'web',req:1,n:'Website design and development',d:'Mobile-first, fast website with local, airport, outstation and rental cab pages, holiday package pages and a corporate enquiry page. Call, WhatsApp and enquiry buttons on every page.',u:'once'},
+ {g:'Website (one-time)',id:'content',n:'Content writing, copywriting and data setup',d:'All page text written for you and SEO-ready: services, routes, packages, FAQs, corporate pitch. Fares and package details loaded in.',p:3000,u:'once'},
+ {g:'Website (one-time)',id:'dash',n:'Lead and booking dashboard',d:'Private admin panel where every enquiry lands with name, phone, route and date. Instant email alert on each new lead (free).',p:5000,u:'once'},
+ {g:'Growth (monthly)',id:'seo',n:'Technical and on-page SEO',d:'Keyword strategy, page optimisation, speed and schema fixes, monthly route and package blog posts, Search Console monitoring.',p:3000,u:'month'},
+ {g:'Growth (monthly)',id:'local',n:'Google Business Profile and local SEO',d:'Profile optimisation, weekly posts and photos, review replies and a review-request system, directory listings with consistent name, address and phone.',p:2000,u:'month'},
+ {g:'Growth (monthly)',id:'ads',n:'Google and Meta ads management',d:'Campaign setup, call and WhatsApp conversion tracking, keyword and audience tuning, weekly optimisation. ₹3,000/month or 10% of ad spend, whichever is higher.',u:'month',calc:1},
+ {g:'Growth (monthly)',id:'creative',n:'Creatives: logo touch-up, banners and ad designs',d:'Website banners and stock visuals at launch, then fresh ad creatives and offer banners every month.',p:1000,u:'month'},
+ {g:'Growth (monthly)',id:'social',n:'Social media management with video',d:'Facebook and Instagram: 12 posts and 4 short reels a month (car, driver and route videos plus stock footage), captions, scheduling.',p:5000,u:'month'},
+ {g:'Growth (monthly)',id:'b2b',n:'Corporate B2B outreach',d:'Corporate rate-card deck, target list of local companies, hotels and event firms, LinkedIn and email outreach, follow-ups and meeting setup.',p:4000,u:'month'},
+ {g:'Hosting and maintenance (yearly)',id:'maint',req:1,n:'Hosting and website maintenance',d:'Fast, secure hosting with SSL managed by Vish Ventures, plus updates, backups, security, uptime checks and small content edits all year.',p:5000,u:'year'}
+];
+const PRE={
+ starter:{web:10,speed:7,g:500,m:0,on:['content','local','ads','creative']},
+ growth:{web:20,speed:7,g:500,m:300,on:['content','dash','seo','local','ads','creative','social']},
+ full:{web:30,speed:7,g:800,m:400,on:['content','dash','seo','local','ads','creative','social','b2b']}
+};
+const adMonthly=()=>S.on.ads?(S.g+S.m)*30:0;
+const price=s=>s.id==='web'?WEB[S.web]+SPEED[S.speed].fee:s.calc?Math.max(3000,.1*(S.g+S.m)*30):s.p;
+const on=s=>s.req||S.on[s.id];
+
+function renderSvcs(){
+ const groups=[...new Set(SV.map(s=>s.g))];
+ document.getElementById('svcs').innerHTML=groups.map(g=>`<div class="grp"><h3><span>${g}</span><span class="small mut" id="gt-${g.replace(/\W/g,'')}"></span></h3>`+SV.filter(s=>s.g===g).map(s=>`
+  <label class="svc"><input type="checkbox" data-id="${s.id}" ${s.req?'checked disabled':''}><span><b>${s.n}${s.req?'<span class="tag">Required</span>':''}</b><span class="d">${s.d}</span>
+  ${s.id==='web'?`<span class="ctl" role="radiogroup" aria-label="Pages">${[10,20,30].map(n=>`<label><input type="radio" name="pg" value="${n}">${n} pages · ${R(WEB[n])}</label>`).join('')}</span>
+   <span class="ctl" role="radiogroup" aria-label="Delivery">${[7,3,1].map(n=>`<label><input type="radio" name="sp" value="${n}">${n}-day build${SPEED[n].fee?' +'+R(SPEED[n].fee):''}</label>`).join('')}</span>`:''}
+  </span><span class="p num" id="p-${s.id}"></span></label>
+  ${s.id==='ads'?`<div class="sl" id="adsl"><div class="row"><b>Google ads budget</b><span class="num"><b id="gV"></b> /day</span></div><input type="range" id="gR" min="0" max="2000" step="100" aria-label="Google daily budget">
+   <div class="row"><b>Meta ads budget</b><span class="num"><b id="mV"></b> /day</span></div><input type="range" id="mR" min="0" max="1500" step="100" aria-label="Meta daily budget">
+   <div class="small mut">Paid directly to Google and Meta from Citi Cabz's own card. Recommended minimum: ₹500/day Google + ₹300/day Meta.</div></div>`:''}`).join('')+'</div>').join('');
+}
+
+function calc(){
+ let once=0,month=0,year=0;
+ for(const s of SV){if(!on(s))continue;const p=price(s);s.u==='once'?once+=p:s.u==='year'?year+=p:month+=p}
+ return{once,month,year,ads:adMonthly()};
+}
+function leads(){
+ if(!S.on.ads)return null;
+ const lo=S.g/CPL.g[1]+S.m/CPL.m[1],hi=S.g/CPL.g[0]+S.m/CPL.m[0];
+ return[lo,hi];
+}
+const f1=x=>x<10?x.toFixed(1).replace(/\.0$/,''):Math.round(x);
+
+function update(){
+ const c=calc();
+ for(const s of SV){const el=document.getElementById('p-'+s.id);const p=price(s);
+  el.innerHTML=p===0?'Free':R(p)+`<small>${s.u==='once'?'one-time':s.u==='year'?'per year':'per month'}</small>`;
+  el.style.opacity=on(s)?1:.45;}
+ document.querySelectorAll('[data-id]').forEach(i=>{if(!i.disabled)i.checked=!!S.on[i.dataset.id]});
+ document.querySelectorAll('[name=pg]').forEach(i=>i.checked=+i.value===S.web);
+ document.querySelectorAll('[name=sp]').forEach(i=>i.checked=+i.value===S.speed);
+ gR.value=S.g;mR.value=S.m;gV.textContent=R(S.g);mV.textContent=R(S.m);
+ adsl.style.display=S.on.ads?'':'none';
+ mOnce.textContent=R(c.once);mMonth.textContent=R(c.month)+'/mo';mAds.textContent=c.ads?R(c.ads)+'/mo':'—';
+ mM1.textContent=R(c.once+c.month+c.year);mM3.textContent=R(c.once+3*c.month+c.year);mYear.textContent=R(c.year)+'/yr';
+ const L=leads();
+ mLeads.textContent=L?`${f1(L[0])}–${f1(L[1])} a day`:'Ads off';
+ mCpl.textContent=L&&L[1]>0?`≈ ${Math.round(L[0]*30)}–${Math.round(L[1]*30)} a month · blended CPL ${R(c.ads/30/L[1])}–${R(c.ads/30/Math.max(L[0],.01))}`:L?'Set a budget above to see estimates':'Turn on ads management to see paid lead estimates. SEO and Google Maps leads build from month 3.';
+ for(const g of new Set(SV.map(s=>s.g))){const el=document.getElementById('gt-'+g.replace(/\W/g,''));let t=0;for(const s of SV)if(s.g===g&&on(s))t+=price(s);el.textContent=g.includes('one-time')?R(t):g.includes('monthly')?R(t)+'/mo':g.includes('yearly')?R(t)+'/yr':''}
+ document.querySelectorAll('.pre').forEach(b=>{const p=PRE[b.dataset.p];b.setAttribute('aria-pressed',String(p.web===S.web&&p.speed===S.speed&&p.g===S.g&&p.m===S.m&&SV.every(s=>s.req||!!S.on[s.id]===p.on.includes(s.id))))});
+ renderFee(c);renderBars();renderTl();
+ try{localStorage.setItem('cc-quote',JSON.stringify(S))}catch(e){}
+}
+
+function renderFee(c){
+ const rows=SV.filter(on).map(s=>`<tr><td>${s.n}</td><td>Agency</td><td class="r num">${price(s)===0?'Free':R(price(s))}</td><td>${s.u==='once'?'One-time':s.u==='year'?'Yearly':'Monthly'}</td></tr>`).join('');
+ feeTbl.innerHTML=`<thead><tr><th>Item</th><th>Paid to</th><th class="r">Amount</th><th>Billing</th></tr></thead><tbody>${rows}
+ <tr><td>Domain (.com or .in)</td><td>Registrar, direct</td><td class="r num">≈ ₹1,000</td><td>Yearly</td></tr>
+ <tr><td>Ad spend</td><td>Google / Meta, direct</td><td class="r num">${c.ads?R(c.ads):'—'}</td><td>Monthly</td></tr>
+ <tr><td><b>Agency: one-time</b></td><td></td><td class="r num"><b>${R(c.once)}</b></td><td></td></tr>
+ <tr><td><b>Agency: monthly</b></td><td></td><td class="r num"><b>${R(c.month)}</b></td><td></td></tr>
+ <tr><td><b>Agency: yearly</b></td><td></td><td class="r num"><b>${R(c.year)}</b></td><td></td></tr></tbody>`;
+}
+function renderBars(){
+ const items=[['Google',S.g,CPL.g],['Meta',S.m,CPL.m]].filter(x=>S.on.ads);
+ if(!items.length){bars.innerHTML='<p class="mut">Ads management is switched off in the builder.</p>';return}
+ const max=Math.max(...items.map(([,d,c])=>d/c[0]),1);
+ bars.innerHTML=items.map(([n,d,c])=>`<div class="b"><span>${n} · ${R(d)}/day</span><span class="t"><i style="width:${d/c[0]/max*100}%"></i></span><b class="num" style="text-align:right">${f1(d/c[1])}–${f1(d/c[0])} /day</b></div>`).join('');
+}
+function renderTl(){
+ const L=SPEED[S.speed].launch;tlSpeed.textContent=SPEED[S.speed].l+', launch on day '+L;
+ const steps=[
+  ['Day 0','Kick-off','Agreement signed, 50% advance, inputs checklist shared, access granted to existing accounts.'],
+  ['Day 1–2','Research and plan','Competitor and keyword research, sitemap and page list, holiday package and corporate page structure approved.'],
+  ['Day 2–'+(L-2),'Content and build','All copy written, visuals sourced, website designed and developed. Ad accounts, GA4, Search Console and tracking set up under Citi Cabz ownership.'],
+  ['Day '+(L-1),'Review','You review the full site on a preview link. Up to two rounds of changes.'],
+  ['Day '+L,'Website launch','Site goes live. Google Business Profile optimised. Remaining 50% of setup fee and first year of hosting due. Handover pack delivered.',1],
+  ['Day '+(L+1)+'–30','Campaigns live','Google and Meta ads start (learning phase), social calendar begins, corporate outreach list built.'],
+  ['Day 30','First report','Monthly report on leads, calls, CPL and rankings. Budget and keywords adjusted.'],
+  ['Month 3','Review point','Minimum term ends. Review results together and decide on scale-up or changes.',1]];
+ tl.innerHTML=steps.map(s=>`<li class="${s[3]?'key':''}"><div class="when">${s[0]} · ${s[1]}</div><div class="mut">${s[2]}</div></li>`).join('');
+}
+
+const SCOPE=[
+ ['Website development',['Home, about, fleet and contact pages','Local, airport, outstation, one-way and hourly rental pages','Holiday package listing and individual package pages','Corporate travel page with enquiry form','Click-to-call, WhatsApp and enquiry forms on every page','Mobile-first, fast loading, SSL secured']],
+ ['Technical and on-page SEO',['Keyword research: "cab near me", "airport taxi", route and package terms','Titles, meta tags, headings, internal links, schema markup','Speed, sitemap, indexing and Search Console setup','Monthly route and destination blog posts']],
+ ['Google Business Profile',['Full profile optimisation, categories, services and areas','Weekly posts, photos and offer updates','Review generation system and review replies','Consistent listings on major directories']],
+ ['Social media and video',['Facebook and Instagram page setup or clean-up','12 posts and 4 short reels a month','Video from your cars and drivers plus licensed stock footage','Captions, hashtags and scheduling']],
+ ['Paid ads (Google and Meta)',['Search and call campaigns by service: local, airport, outstation, packages','Meta lead-form and WhatsApp campaigns','Call, WhatsApp and form conversion tracking','Weekly optimisation and monthly CPL reporting']],
+ ['Corporate B2B and maintenance',['Corporate rate-card deck and email templates','Target list of companies, hotels and event firms','Outreach, follow-ups and meeting setup','Ongoing website updates, backups and security']]];
+scopeCols.innerHTML=SCOPE.map(([h,l])=>`<div class="box"><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const CK=[
+ ['Company details',['Registered business name and brand name to use','Office address and service areas covered','Phone, WhatsApp and email for enquiries','Working hours (24/7 or set hours)','Logo file, if you have one']],
+ ['Business information',['Fleet list: vehicle types and seat counts','Rate card: local, airport, outstation, per-km or package fares','Holiday packages you sell: destinations, days, prices','Existing corporate clients you are happy to name','Photos of cars and drivers, if available (optional)']],
+ ['Documents for ad and profile verification',['GST certificate or Udyam / trade licence','Business PAN','Utility bill or rent agreement for the office address','A Citi Cabz email ID to own all accounts']],
+ ['Existing logins or access (if any)',['Domain registrar and current website or hosting','Google Business Profile (manager access)','Facebook page and Instagram account','Google Ads and Meta Business Manager','Payment card to attach to ad accounts (added by you)']]];
+ckCols.innerHTML=CK.map(([h,l],i)=>`<div class="box"><h3>${h}</h3><ul class="ck">${l.map((x,j)=>`<li><label><input type="checkbox" data-ck="${i}-${j}"><span>${x}</span></label></li>`).join('')}</ul></div>`).join('');
+const ckUpd=()=>{const a=document.querySelectorAll('[data-ck]');ckCount.textContent=[...a].filter(x=>x.checked).length+' of '+a.length+' ready'};
+ckCols.addEventListener('change',ckUpd);ckUpd();
+
+const OWN=[
+ ['Domain','Citi Cabz','Pays yearly renewal','Connects and configures it'],
+ ['Hosting and maintenance','Vish Ventures (site files owned by Citi Cabz)','Pays ₹5,000/year','Hosts, updates, backs up, secures'],
+ ['Website, content and code','Citi Cabz','Approves content and design','Writes, builds, updates'],
+ ['Google Business Profile','Citi Cabz (primary owner)','Answers calls, asks customers for reviews','Optimises, posts, replies to reviews'],
+ ['Google Ads and Meta Business Manager','Citi Cabz','Adds payment card, pays ad spend','Builds and runs campaigns as manager'],
+ ['GA4, Search Console, tracking','Citi Cabz','Keeps owner access','Sets up and reports'],
+ ['Facebook and Instagram pages','Citi Cabz','Shares car and driver photos or videos when possible','Plans, creates and posts content'],
+ ['Leads and bookings','Citi Cabz','Answers every call and WhatsApp within minutes, quotes and closes','Delivers leads, tracks source and CPL'],
+ ['Corporate deals','Citi Cabz','Attends meetings, signs contracts','Finds prospects, sends outreach, books meetings']];
+ownTbl.innerHTML='<thead><tr><th>Asset or task</th><th>Registered owner</th><th>Citi Cabz does</th><th>Vish Ventures does</th></tr></thead><tbody>'+OWN.map(r=>'<tr>'+r.map(x=>`<td>${x}</td>`).join('')+'</tr>').join('')+'</tbody>';
+
+renderSvcs();
+try{const s=JSON.parse(localStorage.getItem('cc-quote'));if(s&&WEB[s.web]&&SPEED[s.speed])Object.assign(S,s)}catch(e){}
+if(!Object.keys(S.on).length)for(const id of PRE.growth.on)S.on[id]=true;
+
+svcs.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.id)S.on[t.dataset.id]=t.checked;
+ if(t.name==='pg')S.web=+t.value;if(t.name==='sp')S.speed=+t.value;update()});
+svcs.addEventListener('input',e=>{if(e.target.id==='gR')S.g=+e.target.value;if(e.target.id==='mR')S.m=+e.target.value;if(e.target.type==='range')update()});
+document.querySelectorAll('.pre').forEach(b=>b.addEventListener('click',()=>{const p=PRE[b.dataset.p];Object.assign(S,{web:p.web,speed:p.speed,g:p.g,m:p.m,on:{}});p.on.forEach(i=>S.on[i]=true);update()}));
+copy.addEventListener('click',async()=>{const c=calc(),L=leads();
+ const txt=['Citi Cabz x Vish Ventures – quote summary','',...SV.filter(on).map(s=>`- ${s.n}${s.id==='web'?` (${S.web} pages, ${S.speed}-day build)`:''}: ${price(s)===0?'Free':R(price(s))+(s.u==='once'?' one-time':s.u==='year'?'/year':'/month')}`),'',
+ `One-time setup: ${R(c.once)}`,`Monthly agency fee: ${R(c.month)}`,`Ad budget (paid to Google/Meta): ${c.ads?R(c.ads)+'/month (Google '+R(S.g)+'/day, Meta '+R(S.m)+'/day)':'none'}`,
+ `Hosting + maintenance: ${R(c.year)}/year`,'Domain (paid to registrar): approx. ₹1,000/year','Quote valid for 1 day',`Expected paid leads: ${L?f1(L[0])+'–'+f1(L[1])+' per day (estimate)':'n/a'}`,`Month 1 agency total: ${R(c.once+c.month+c.year)}`,`First 3 months agency total: ${R(c.once+3*c.month+c.year)}`].join('\n');
+ copyOut.value=txt;
+ try{await navigator.clipboard.writeText(txt);copy.textContent='Copied ✓';setTimeout(()=>copy.textContent='Copy quote summary',1800)}catch(e){copyOut.style.display='block';copyOut.select();copy.textContent='Select the text below and copy'}});
+update();
+}
+</script>
+</body>
+</html>
