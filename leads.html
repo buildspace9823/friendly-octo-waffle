@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Citi Cabz Leads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --yellow:#FFC400; --ink:#151513; --cream:#FFFDF6; --muted:#6b675c; --tag:#FFF1BF; --tagink:#5a4500; --wa:#1a9e4b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter, system-ui, sans-serif; background:var(--cream); color:var(--ink); line-height:1.5; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 24px; }
+  header { background:var(--yellow); padding:40px 0 28px; }
+  .eyebrow { font-size:14px; font-weight:600; margin:0; }
+  h1 { font-family:Archivo, Inter, sans-serif; font-weight:800; font-size:clamp(32px, 6vw, 50px); line-height:1.05; margin:8px 0 14px; }
+  .lede { font-size:17px; max-width:640px; margin:0 0 22px; }
+  .filters { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .filters .label { font-size:14px; font-weight:600; margin-right:4px; }
+  .pill { font:600 15px Inter, sans-serif; border:2px solid var(--ink); border-radius:999px; padding:8px 18px; background:transparent; color:var(--ink); cursor:pointer; }
+  .pill:hover { background:rgba(21,21,19,.08); }
+  .pill.on { background:var(--ink); color:var(--yellow); }
+  .checker { height:14px; background:repeating-conic-gradient(var(--ink) 0 25%, var(--yellow) 0 50%) 0 0 / 14px 14px; }
+  main { padding:32px 0 56px; }
+  .layout { display:grid; grid-template-columns:minmax(0, 1fr) 340px; gap:28px; align-items:start; }
+  .meter { background:var(--ink); color:var(--cream); border-radius:18px; padding:22px 24px; position:sticky; top:20px; }
+  .meter .k { font-size:14px; color:#c9c5b8; margin:0; }
+  .meter .big { font-family:Archivo, Inter, sans-serif; font-weight:800; font-size:52px; line-height:1; color:var(--yellow); margin:4px 0 14px; }
+  .meter .row { display:flex; justify-content:space-between; padding:11px 0; border-top:1px solid #2e2e2b; font-size:16px; }
+  .meter .row b { font-weight:600; }
+  .meter .note { background:#24241f; border-radius:12px; padding:12px 14px; margin-top:12px; font-size:13px; color:#c9c5b8; }
+  .meter .note strong { display:block; font-family:Archivo, Inter, sans-serif; font-weight:800; font-size:22px; color:var(--yellow); }
+  .listhead { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; border-bottom:2px solid var(--ink); padding-bottom:8px; margin-bottom:14px; }
+  .listhead h2 { font-size:20px; font-weight:600; margin:0; }
+  .count { font-size:13px; font-weight:600; color:var(--muted); }
+  .search { width:100%; font:15px Inter, sans-serif; padding:11px 14px; border:1.5px solid var(--ink); border-radius:10px; background:#fff; margin-bottom:14px; }
+  .search:focus { outline:3px solid var(--yellow); outline-offset:1px; }
+  .lead { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:14px; align-items:center; background:#fff; border:1px solid var(--ink); border-left:6px solid var(--yellow); border-radius:12px; padding:14px 16px; margin-bottom:12px; }
+  .name { font-weight:600; font-size:17px; }
+  .tag { display:inline-block; font-size:12px; font-weight:600; background:var(--tag); color:var(--tagink); border-radius:6px; padding:2px 8px; margin-left:8px; vertical-align:2px; }
+  .meta { font-size:14px; color:var(--muted); margin-top:3px; }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+  .act { display:inline-flex; align-items:center; gap:6px; font:600 14px Inter, sans-serif; border:2px solid var(--ink); border-radius:999px; padding:8px 15px; text-decoration:none; white-space:nowrap; }
+  .act svg { width:17px; height:17px; }
+  .call { background:var(--ink); color:var(--yellow); }
+  .call:hover { background:#333; }
+  .wa { background:#fff; color:var(--ink); }
+  .wa svg { color:var(--wa); }
+  .wa:hover { background:#f3f1ea; }
+  .empty { padding:24px; text-align:center; color:var(--muted); border:1px dashed var(--muted); border-radius:12px; }
+  footer { font-size:13px; color:var(--muted); padding:0 0 32px; }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns:1fr; }
+    .meter { position:static; order:-1; }
+  }
+  @media (max-width: 560px) {
+    header { padding:28px 0 22px; }
+    .lead { grid-template-columns:1fr; }
+    .actions { justify-content:stretch; }
+    .act { flex:1; justify-content:center; padding:11px 15px; font-size:15px; }
+    .meter .big { font-size:44px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Citi Cabz · Leads dashboard · Dec 2026</p>
+    <h1>Every enquiry.<br>One tap to reply.</h1>
+    <p class="lede">All new enquiries in one place. Call the customer or open a WhatsApp chat with a ready greeting, straight from each card.</p>
+    <div class="filters" id="filters"><span class="label">Channel:</span></div>
+  </div>
+</header>
+<div class="checker"></div>
+
+<main>
+  <div class="wrap layout">
+    <section>
+      <div class="listhead">
+        <h2 id="listTitle">All enquiries</h2>
+        <span class="count" id="count"></span>
+      </div>
+      <input class="search" id="search" type="search" placeholder="Search by name or phone" aria-label="Search by name or phone">
+      <div id="list"></div>
+    </section>
+
+    <aside class="meter" aria-label="Lead summary">
+      <p class="k">Total leads</p>
+      <div class="big" id="total">0</div>
+      <div id="byChannel"></div>
+      <div class="note">Busiest channel<strong id="top">-</strong><span id="range"></span></div>
+    </aside>
+  </div>
+</main>
+
+<footer><div class="wrap">Sample data for demonstration. Names and numbers are not real.</div></footer>
+
+<script>
+const LEADS = [
+  ["2026-12-01T12:20:00", "Rahul Sharma",    "+91 76018 15908", "Outstation"],
+  ["2026-12-01T14:09:00", "Priya Nair",      "+91 96613 18609", "Local Taxi"],
+  ["2026-12-01T17:33:00", "Arjun Reddy",     "+91 69960 30824", "Tours"],
+  ["2026-12-01T20:16:00", "Sneha Iyer",      "+91 99482 19935", "Local Taxi"],
+  ["2026-12-02T08:26:00", "Vikram Singh",    "+91 69093 78657", "Tours"],
+  ["2026-12-02T10:01:00", "Ananya Gupta",    "+91 83231 94875", "Tours"],
+  ["2026-12-02T10:58:00", "Karthik Rao",     "+91 91862 52760", "Local Taxi"],
+  ["2026-12-02T18:59:00", "Divya Menon",     "+91 85597 97114", "Tours"],
+  ["2026-12-03T06:25:00", "Rohit Verma",     "+91 90497 46507", "Airport"],
+  ["2026-12-03T07:21:00", "Meera Pillai",    "+91 97034 23667", "Local Taxi"],
+  ["2026-12-03T08:16:00", "Suresh Kumar",    "+91 96842 68465", "Tours"],
+  ["2026-12-03T11:44:00", "Lakshmi Prasad",  "+91 71223 30792", "Airport"],
+  ["2026-12-03T15:38:00", "Aditya Joshi",    "+91 62685 99528", "Local Taxi"],
+  ["2026-12-03T21:01:00", "Kavya Shetty",    "+91 96661 76031", "Outstation"],
+  ["2026-12-04T07:16:00", "Manoj Patel",     "+91 71590 10928", "Local Taxi"],
+  ["2026-12-04T09:52:00", "Pooja Desai",     "+91 81396 24595", "Tours"],
+  ["2026-12-04T11:24:00", "Naveen Krishnan", "+91 97777 41215", "Airport"],
+  ["2026-12-04T14:59:00", "Swathi Reddy",    "+91 78038 52808", "Airport"],
+  ["2026-12-04T21:58:00", "Imran Khan",      "+91 64852 53888", "Airport"],
+  ["2026-12-05T05:53:00", "Deepa Chandran",  "+91 79336 33875", "Local Taxi"],
+  ["2026-12-05T06:37:00", "Siddharth Bose",  "+91 87439 57551", "Outstation"],
+  ["2026-12-05T08:59:00", "Neha Kapoor",     "+91 77353 79907", "Airport"],
+  ["2026-12-05T17:18:00", "Ganesh Murthy",   "+91 91637 26516", "Tours"],
+  ["2026-12-05T22:13:00", "Ritu Agarwal",    "+91 62220 29729", "Tours"],
+  ["2026-12-06T09:19:00", "Harish Babu",     "+91 82882 00182", "Outstation"]
+].map(([t, name, phone, channel]) => ({ t: new Date(t), name, phone, channel }))
+ .sort((a, b) => b.t - a.t);
+
+const CHANNELS = ["Local Taxi", "Outstation", "Airport", "Tours"];
+const ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
+const ICON_CHAT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>';
+
+let current = "All";
+let query = "";
+
+const fmt = d => d.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: true });
+const digits = p => p.replace(/\D/g, "");
+const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function waLink(lead) {
+  const first = lead.name.split(" ")[0];
+  const msg = `Hi ${first}, thanks for your ${lead.channel} enquiry with Citi Cabz. When do you need the cab?`;
+  return `https://wa.me/${digits(lead.phone)}?text=${encodeURIComponent(msg)}`;
+}
+
+function buildFilters() {
+  const box = document.getElementById("filters");
+  ["All", ...CHANNELS].forEach(c => {
+    const b = document.createElement("button");
+    b.className = "pill" + (c === current ? " on" : "");
+    b.textContent = c;
+    b.addEventListener("click", () => {
+      current = c;
+      box.querySelectorAll(".pill").forEach(p => p.classList.toggle("on", p.textContent === c));
+      render();
+    });
+    box.appendChild(b);
+  });
+}
+
+function buildSummary() {
+  document.getElementById("total").textContent = LEADS.length;
+  const counts = CHANNELS.map(c => [c, LEADS.filter(l => l.channel === c).length]).sort((a, b) => b[1] - a[1]);
+  document.getElementById("byChannel").innerHTML = counts.map(([c, n]) => `<div class="row"><span>${c}</span><b>${n}</b></div>`).join("");
+  document.getElementById("top").textContent = `${counts[0][0]} · ${counts[0][1]}`;
+  const times = LEADS.map(l => l.t);
+  const first = new Date(Math.min(...times)), last = new Date(Math.max(...times));
+  const d = x => x.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+  document.getElementById("range").textContent = `Leads from ${d(first)} to ${d(last)}`;
+}
+
+function render() {
+  const q = query.trim().toLowerCase();
+  const qd = digits(q);
+  const rows = LEADS.filter(l =>
+    (current === "All" || l.channel === current) &&
+    (!q || l.name.toLowerCase().includes(q) || (qd && digits(l.phone).includes(qd)))
+  );
+  document.getElementById("listTitle").textContent = current === "All" ? "All enquiries" : `${current} enquiries`;
+  document.getElementById("count").textContent = `${rows.length} of ${LEADS.length}`;
+  const list = document.getElementById("list");
+  if (!rows.length) { list.innerHTML = '<div class="empty">No enquiries match this filter.</div>'; return; }
+  list.innerHTML = rows.map(l => `
+    <article class="lead">
+      <div>
+        <div class="name">${esc(l.name)}<span class="tag">${esc(l.channel)}</span></div>
+        <div class="meta">${esc(l.phone)} · ${fmt(l.t)}</div>
+      </div>
+      <div class="actions">
+        <a class="act call" href="tel:+${digits(l.phone)}">${ICON_PHONE}Call</a>
+        <a class="act wa" href="${waLink(l)}" target="_blank" rel="noopener">${ICON_CHAT}WhatsApp</a>
+      </div>
+    </article>`).join("");
+}
+
+document.getElementById("search").addEventListener("input", e => { query = e.target.value; render(); });
+buildFilters();
+buildSummary();
+render();
+</script>
+</body>
+</html>
